@@ -39,7 +39,7 @@ public class ShopManager : MonoBehaviour
 
     }
 
-    public void PurchasePotion(int quantity)
+    public bool PurchasePotion(int quantity)
     {
         bool canBuy = quantity > 0 && inventory["Potion"] >= quantity;
 
@@ -58,11 +58,22 @@ public class ShopManager : MonoBehaviour
         {
             Debug.Log("Purchase rejected");
         }
+
+        return canBuy;
     }
 
     public void FulfillCustomerOrder()
     {
-        PurchasePotion(requestedQuantity);
-        dialogueText.text = "Customer: Thank you! I'll be back!";
+        bool canPurchase = PurchasePotion(requestedQuantity);
+
+        if (canPurchase)
+        {
+            dialogueText.text = "Customer: Thank you! I'll be back!";
+        }
+        else
+        {
+            dialogueText.text = "Customer: Oh no! Not enough potions!";
+        }
+        
     }
 }
